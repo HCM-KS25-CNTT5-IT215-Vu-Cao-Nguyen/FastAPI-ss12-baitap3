@@ -1,0 +1,125 @@
+1. Phân tích Input / Output
+API 1: Lấy danh sách tài liệu
+
+Input
+
+GET /documents
+
+Không có dữ liệu đầu vào.
+
+Output thành công
+
+[
+    {
+        "id": 1,
+        "title": "Giáo trình Python",
+        "subject": "Python",
+        "document_type": "PDF",
+        "file_url": "https://example.com/python.pdf"
+    }
+]
+
+Status Code: 200 OK
+
+API 2: Thêm tài liệu
+
+Input
+
+POST /documents
+{
+    "title": "Giáo trình FastAPI",
+    "subject": "Backend",
+    "document_type": "PDF",
+    "file_url": "https://example.com/fastapi.pdf"
+}
+
+Output thành công
+
+{
+    "id": 2,
+    "title": "Giáo trình FastAPI",
+    "subject": "Backend",
+    "document_type": "PDF",
+    "file_url": "https://example.com/fastapi.pdf"
+}
+
+Status Code: 200 OK
+
+API 3: Xóa tài liệu
+
+Input
+
+DELETE /documents/{document_id}
+
+Ví dụ:
+
+DELETE /documents/2
+
+Output thành công
+
+{
+    "message": "Xóa tài liệu thành công",
+    "data": {
+        "id": 2,
+        "title": "Giáo trình FastAPI",
+        "subject": "Backend",
+        "document_type": "PDF",
+        "file_url": "https://example.com/fastapi.pdf"
+    }
+}
+
+Status Code: 200 OK
+
+Output thất bại
+
+{
+    "detail": "Tài liệu không tồn tại"
+}
+
+Status Code: 404 Not Found
+
+2. Đề xuất giải pháp
+Giải pháp 1
+
+Sử dụng SQLAlchemy ORM với kiến trúc Service.
+
+Router chỉ nhận request và trả response.
+Toàn bộ xử lý nghiệp vụ đặt trong Service.
+Dùng Session để thao tác với MySQL.
+
+Ưu điểm
+
+Code rõ ràng.
+Dễ bảo trì.
+Dễ mở rộng.
+Đúng kiến trúc FastAPI.
+
+Nhược điểm
+
+Phải tạo thêm file Service.
+Giải pháp 2
+
+Viết toàn bộ logic trực tiếp trong Router.
+
+Ưu điểm
+
+Ít file.
+Nhanh với project nhỏ.
+
+Nhược điểm
+
+Code dài.
+Khó bảo trì.
+Không phù hợp khi project mở rộng.
+Phần 2: So sánh & Lựa chọn
++--------------------------------------+----------------------------------------+-----------------------------------------+
+| Tiêu chí                             | Giải pháp 1                            | Giải pháp 2                             |
++--------------------------------------+----------------------------------------+-----------------------------------------+
+| Độ dễ hiểu                           | Cao                                    | Trung bình                              |
+| Số lượng code cần viết               | Nhiều hơn                              | Ít hơn                                  |
+| Khả năng bảo trì                     | Rất tốt                                | Hạn chế                                 |
+| Có tách Service                      | Có                                     | Không                                   |
+| Phù hợp SQLAlchemy ORM               | Rất phù hợp                            | Chỉ phù hợp project nhỏ                 |
+| Dễ mở rộng                           | Cao                                    | Thấp                                    |
+| Đáp ứng yêu cầu đề bài               | Hoàn toàn                              | Chưa đúng yêu cầu                       |
++--------------------------------------+----------------------------------------+-----------------------------------------+
